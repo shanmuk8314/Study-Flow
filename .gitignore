@@ -1,0 +1,48 @@
+# CMake & Ninja build directories and generated files
+build/
+backend/build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+build.ninja
+.ninja_deps
+.ninja_log
+compile_commands.json
+
+# Compiled binaries and object files
+*.exe
+*.out
+*.app
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.pdb
+*.ilk
+*.exp
+
+# Local runtime task data (personal / test data)
+backend/data/*.txt
+
+# IDE and editor temporary files
+.vscode/
+.vs/
+*.user
+*.suo
+*.swp
+*.swo
+*~
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# OS-generated files
+Thumbs.db
+Desktop.ini
+.DS_Store

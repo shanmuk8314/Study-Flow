@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow - Smart Study Planner &amp; Deadline Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="main-content">
+    <header class="top-header">
+      <div>
+        <h1>StudyFlow</h1>
+        <p class="muted-text">Smart Study Planner &amp; Deadline Manager</p>
+      </div>
+      <button id="refresh-btn" class="btn btn-secondary" type="button">Refresh Data</button>
+    </header>
+
+    <!-- Feedback Banner -->
+    <div id="message-box" class="message-box hidden" role="status"></div>
+
+    <!-- Summary Cards -->
+    <section id="summary-section" class="summary-grid">
+      <div class="summary-card">
+        <span class="summary-label">Total Tasks</span>
+        <strong id="total-count" class="summary-value">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Pending Tasks</span>
+        <strong id="pending-count" class="summary-value text-amber">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Completed Tasks</span>
+        <strong id="completed-count" class="summary-value text-green">0</strong>
+      </div>
+    </section>
+
+    <!-- Add / Edit Task Form -->
+    <section id="form-section" class="panel">
+      <div class="panel-header">
+        <h2 id="form-title">Add New Task</h2>
+        <button id="cancel-edit-btn" class="btn btn-secondary hidden" type="button">Cancel Edit</button>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <div class="form-group">
+          <label for="task-id">Task ID</label>
+          <input type="number" id="task-id" min="1" placeholder="e.g. 101" required>
+        </div>
+
+        <div class="form-group">
+          <label for="task-name">Task Name</label>
+          <input type="text" id="task-name" placeholder="e.g. Graph Algorithms Lab" required>
+        </div>
+
+        <div class="form-group">
+          <label for="task-subject">Subject</label>
+          <input type="text" id="task-subject" placeholder="e.g. ADS" required>
+        </div>
+
+        <div class="form-group">
+          <label for="task-deadline">Deadline</label>
+          <input type="date" id="task-deadline" required>
+        </div>
+
+        <div class="form-group">
+          <label for="task-priority">Priority</label>
+          <select id="task-priority" required>
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <div id="status-group" class="form-group hidden">
+          <label for="task-status">Status</label>
+          <select id="task-status">
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button id="submit-btn" class="btn btn-primary" type="submit">Add Task</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- All Tasks Section -->
+    <section id="tasks-section" class="panel">
+      <div class="panel-header">
+        <h2>All Tasks</h2>
+        <form id="search-form" class="search-form">
+          <input type="number" id="search-id" min="1" placeholder="Search by ID...">
+          <button class="btn btn-primary" type="submit">Search</button>
+          <button id="clear-search-btn" class="btn btn-secondary" type="button">Show All</button>
+        </form>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="task-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Task</th>
+              <th>Subject</th>
+              <th>Deadline</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tasks-body">
+            <tr>
+              <td colspan="7" class="empty-cell">Loading tasks...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Priority Schedule Section -->
+    <section id="schedule-section" class="panel">
+      <div class="panel-header">
+        <h2>Priority Schedule</h2>
+        <span class="muted-text">Min-Heap Order</span>
+      </div>
+
+      <div id="schedule-list" class="schedule-list">
+        <p class="empty-cell">Loading schedule...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
